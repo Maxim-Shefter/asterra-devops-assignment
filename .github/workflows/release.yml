@@ -21,6 +21,10 @@ jobs:
   release:
     name: Bump version, publish and deploy
     needs: checks
+    # Release only when the AWS environment exists. The AWS account was closed in Dec 2026,
+    # so this job is skipped (checks still run) until the repository variable
+    # DEPLOY_ENABLED is set to "true".
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write # push the version bump and the tag
